@@ -208,7 +208,7 @@
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div class="form-check">
                         <input type="checkbox" name="remember" id="remember" class="form-check-input bg-dark border-secondary">
-                        <label class="form-check-label text-muted small" for="remember">Remember me</label>
+                        <label class="form-check-label text-light small" for="remember">Remember me</label>
                     </div>
                 </div>
 
@@ -218,7 +218,7 @@
                 </button>
 
                 <!-- Redirect to Register -->
-                <div class="text-center text-muted small">
+                <div class="text-center text-light small">
                     Don't have an account? 
                     <a href="{{ route('register') }}" class="auth-link">Register here</a>
                 </div>

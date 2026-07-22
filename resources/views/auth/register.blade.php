@@ -222,7 +222,7 @@
                 </button>
 
                 <!-- Redirect to Login -->
-                <div class="text-center text-muted small">
+                <div class="text-center text-light small">
                     Already registered? 
                     <a href="{{ route('login') }}" class="auth-link">Sign In here</a>
                 </div>

@@ -69,4 +69,38 @@ class WatchlistApiController extends ApiController
             return $this->sendError('Failed to add country to watchlist: ' . $e->getMessage(), [], 500);
         }
     }
+
+    /**
+     * Menghapus negara dari daftar pantauan (watchlist) user.
+     * DELETE /api/watchlist
+     *
+     * @return JsonResponse
+     */
+    public function destroy(): JsonResponse
+    {
+        try {
+            $countryId = request('country_id');
+
+            if (!$countryId) {
+                return $this->sendError('country_id is required.', [], 400);
+            }
+
+            $userId = auth()->id();
+            if (!$userId) {
+                return $this->sendError('Unauthorized.', [], 401);
+            }
+
+            $deleted = Watchlist::where('user_id', $userId)
+                ->where('country_id', $countryId)
+                ->delete();
+
+            if ($deleted) {
+                return $this->sendResponse([], 'Country removed from watchlist successfully.');
+            }
+
+            return $this->sendError('Country not found in watchlist.', [], 404);
+        } catch (\Throwable $e) {
+            return $this->sendError('Failed to remove country from watchlist: ' . $e->getMessage(), [], 500);
+        }
+    }
 }

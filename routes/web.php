@@ -31,6 +31,7 @@ Route::middleware('auth')->group(function () {
     // Watchlist API (session-authenticated)
     Route::get('/api/watchlist', [WatchlistApiController::class, 'index']);
     Route::post('/api/watchlist', [WatchlistApiController::class, 'store']);
+    Route::delete('/api/watchlist', [WatchlistApiController::class, 'destroy']);
 
     // Dashboard Utama Frontend
     Route::get('/', function () {

@@ -583,28 +583,49 @@
         }
 
         // --- 5. Fungsi Pemuatan Watchlist di Sidebar ---
+        let watchlistCountryIds = [];
+
         function loadWatchlist() {
             const container = document.getElementById('sidebar-watchlist');
             fetch('/api/watchlist')
                 .then(res => res.json())
                 .then(data => {
                     if (data.success && data.data.length > 0) {
+                        watchlistCountryIds = data.data.map(item => item.country_id);
                         container.innerHTML = '';
                         data.data.forEach(item => {
                             const c = item.country;
                             const el = `
                                 <li class="sidebar-item" style="font-size: 0.85rem;">
                                     <a href="#" class="py-1 px-3" onclick="triggerCountrySelect('${c.iso_code}')">
-                                        <i class="bi bi-star text-warning"></i>${c.name}
+                                        <i class="bi bi-star-fill text-warning me-1"></i>${c.name}
                                     </a>
                                 </li>
                             `;
                             container.insertAdjacentHTML('beforeend', el);
                         });
                     } else {
+                        watchlistCountryIds = [];
                         container.innerHTML = '<p class="text-muted small px-3">No watchlist countries.</p>';
                     }
+                    updateWatchlistButton();
                 });
+        }
+
+        function updateWatchlistButton() {
+            if (!selectedCountryId) {
+                btnWatchlist.classList.add('d-none');
+                return;
+            }
+            btnWatchlist.classList.remove('d-none');
+            const icon = btnWatchlist.querySelector('i');
+            if (watchlistCountryIds.includes(selectedCountryId)) {
+                icon.className = 'bi bi-star-fill';
+                btnWatchlist.title = 'Remove from Watchlist';
+            } else {
+                icon.className = 'bi bi-star';
+                btnWatchlist.title = 'Add to Watchlist';
+            }
         }
 
         window.triggerCountrySelect = function(isoCode) {
@@ -666,7 +687,7 @@
                     const assessment = riskRes.data.risk_assessment;
 
                     selectedCountryId = country.id;
-                    btnWatchlist.classList.remove('d-none');
+                    updateWatchlistButton();
 
                     // Update UI Summary Cards
                     document.getElementById('card-country-name').textContent = country.name;
@@ -777,18 +798,23 @@
         // --- 10. Event Bookmark Watchlist ---
         btnWatchlist.addEventListener('click', function() {
             if (!selectedCountryId) return;
-            fetch('/api/watchlist', {
-                method: 'POST',
+            
+            const isFavorite = watchlistCountryIds.includes(selectedCountryId);
+            const url = '/api/watchlist';
+            const method = isFavorite ? 'DELETE' : 'POST';
+            
+            fetch(url, {
+                method: method,
                 headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
                 body: JSON.stringify({ country_id: selectedCountryId })
             })
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    alert('Country added to watchlist!');
+                    alert(isFavorite ? 'Country removed from watchlist!' : 'Country added to watchlist!');
                     loadWatchlist();
                 } else {
-                    alert('Already in watchlist or failed to add.');
+                    alert('Operation failed.');
                 }
             });
         });

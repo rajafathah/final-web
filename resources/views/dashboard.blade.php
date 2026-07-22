@@ -190,18 +190,18 @@
             <!-- Logged In User Info & Logout Button -->
             <div class="p-3 border-top border-secondary text-start">
                 <div class="d-flex align-items-center mb-2">
-                    <i class="bi bi-person-circle fs-5 me-2 text-info"></i>
+                    <i class="bi bi-person-circle fs-4 me-2 text-info"></i>
                     <div class="text-truncate" style="max-width: 130px;">
                         <span class="fw-semibold d-block text-white small text-truncate">{{ Auth::user()->name }}</span>
-                        <span class="badge bg-secondary" style="font-size: 0.65rem;">{{ strtoupper(Auth::user()->role) }}</span>
+                        <span class="badge bg-secondary" style="font-size: 0.65rem; padding: 0.2rem 0.4rem;">{{ strtoupper(Auth::user()->role) }}</span>
                     </div>
                 </div>
-                <form action="{{ route('logout') }}" method="POST">
+                <form action="{{ route('logout') }}" method="POST" id="logout-form" class="d-none">
                     @csrf
-                    <button type="submit" class="btn btn-sm btn-outline-danger w-100 text-start border-0 py-1 px-0 ps-1" style="box-shadow: none;">
-                        <i class="bi bi-box-arrow-left me-1"></i>Logout
-                    </button>
                 </form>
+                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="text-danger text-decoration-none d-inline-flex align-items-center small mt-1">
+                    <i class="bi bi-box-arrow-left me-2"></i>Logout
+                </a>
             </div>
             
             <div class="p-3 border-top border-secondary text-center small text-muted">

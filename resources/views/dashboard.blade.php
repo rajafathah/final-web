@@ -821,6 +821,7 @@
 
         // --- 11. Comparison Engine Logic ---
         document.getElementById('btn-compare').addEventListener('click', function() {
+            const btn = this;
             const codeA = document.getElementById('compare-country-a').value;
             const codeB = document.getElementById('compare-country-b').value;
 
@@ -829,6 +830,11 @@
                 return;
             }
 
+            // Set loading state
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Memproses...';
+
             Promise.all([
                 fetch(`/api/countries/${codeA}`).then(res => res.json()),
                 fetch(`/api/countries/${codeB}`).then(res => res.json()),
@@ -836,6 +842,10 @@
                 fetch(`/api/risk?country_iso=${codeB}`).then(res => res.json())
             ])
             .then(([cARes, cBRes, rARes, rBRes]) => {
+                // Reset loading state
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+
                 if (cARes.success && cBRes.success && rARes.success && rBRes.success) {
                     const countryA = cARes.data;
                     const countryB = cBRes.data;
@@ -845,29 +855,37 @@
                     // Tampilkan Card Hasil Perbandingan
                     document.getElementById('compare-result-card').classList.remove('d-none');
 
-                    document.getElementById('compare-header-a').textContent = countryA.name;
-                    document.getElementById('compare-header-b').textContent = countryB.name;
+                    document.getElementById('compare-header-a').textContent = countryA.name || 'Negara A';
+                    document.getElementById('compare-header-b').textContent = countryB.name || 'Negara B';
 
-                    document.getElementById('compare-risk-a').textContent = riskA.total_risk_score.toFixed(1);
-                    document.getElementById('compare-risk-b').textContent = riskB.total_risk_score.toFixed(1);
+                    document.getElementById('compare-risk-a').textContent = (riskA && riskA.total_risk_score) ? riskA.total_risk_score.toFixed(1) : '-';
+                    document.getElementById('compare-risk-b').textContent = (riskB && riskB.total_risk_score) ? riskB.total_risk_score.toFixed(1) : '-';
 
-                    document.getElementById('compare-label-a').textContent = riskA.classification;
-                    document.getElementById('compare-label-b').textContent = riskB.classification;
+                    document.getElementById('compare-label-a').textContent = (riskA && riskA.classification) ? riskA.classification : '-';
+                    document.getElementById('compare-label-b').textContent = (riskB && riskB.classification) ? riskB.classification : '-';
 
-                    const gdpA = formatGDP(countryA.economic.gdp);
-                    const gdpB = formatGDP(countryB.economic.gdp);
+                    const gdpA = formatGDP(countryA.economic ? countryA.economic.gdp : 0);
+                    const gdpB = formatGDP(countryB.economic ? countryB.economic.gdp : 0);
                     document.getElementById('compare-gdp-a').textContent = gdpA;
                     document.getElementById('compare-gdp-b').textContent = gdpB;
 
-                    document.getElementById('compare-inflation-a').textContent = countryA.economic.inflation_rate !== null ? parseFloat(countryA.economic.inflation_rate).toFixed(2) + '%' : 'N/A';
-                    document.getElementById('compare-inflation-b').textContent = countryB.economic.inflation_rate !== null ? parseFloat(countryB.economic.inflation_rate).toFixed(2) + '%' : 'N/A';
+                    document.getElementById('compare-inflation-a').textContent = (countryA.economic && countryA.economic.inflation_rate !== null) ? parseFloat(countryA.economic.inflation_rate).toFixed(2) + '%' : 'N/A';
+                    document.getElementById('compare-inflation-b').textContent = (countryB.economic && countryB.economic.inflation_rate !== null) ? parseFloat(countryB.economic.inflation_rate).toFixed(2) + '%' : 'N/A';
 
-                    document.getElementById('compare-temp-a').textContent = countryA.weather.temperature ? countryA.weather.temperature.toFixed(1) + '°C' : 'N/A';
-                    document.getElementById('compare-temp-b').textContent = countryB.weather.temperature ? countryB.weather.temperature.toFixed(1) + '°C' : 'N/A';
+                    document.getElementById('compare-temp-a').textContent = (countryA.weather && countryA.weather.temperature !== null) ? countryA.weather.temperature.toFixed(1) + '°C' : 'N/A';
+                    document.getElementById('compare-temp-b').textContent = (countryB.weather && countryB.weather.temperature !== null) ? countryB.weather.temperature.toFixed(1) + '°C' : 'N/A';
 
-                    document.getElementById('compare-weather-details-a').textContent = `Hujan: ${countryA.weather.precipitation || 0}mm, Angin: ${countryA.weather.windspeed || 0}km/h`;
-                    document.getElementById('compare-weather-details-b').textContent = `Hujan: ${countryB.weather.precipitation || 0}mm, Angin: ${countryB.weather.windspeed || 0}km/h`;
+                    document.getElementById('compare-weather-details-a').textContent = countryA.weather ? `Hujan: ${countryA.weather.precipitation || 0}mm, Angin: ${countryA.weather.windspeed || 0}km/h` : 'N/A';
+                    document.getElementById('compare-weather-details-b').textContent = countryB.weather ? `Hujan: ${countryB.weather.precipitation || 0}mm, Angin: ${countryB.weather.windspeed || 0}km/h` : 'N/A';
+                } else {
+                    alert('Gagal mengambil data perbandingan dari API.');
                 }
+            })
+            .catch(err => {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                alert('Terjadi kesalahan: ' + err.message);
+                console.error(err);
             });
         });
 

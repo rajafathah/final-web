@@ -70,7 +70,7 @@
             border-left-color: #38bdf8;
         }
 
-        .sidebar-item.active a {
+        .sidebar-item a.active {
             color: #f8fafc;
             background-color: #1e293b;
             border-left-color: #0ea5e9;

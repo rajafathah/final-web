@@ -29,7 +29,11 @@ class PortApiController extends ApiController
             }
 
             // Load relasi country untuk detail informasi
-            $ports = $query->with('country')->paginate(15);
+            if (request()->has('page') || request()->has('per_page')) {
+                $ports = $query->with('country')->paginate(request('per_page', 15));
+            } else {
+                $ports = $query->with('country')->get();
+            }
 
             return $this->sendResponse($ports);
         } catch (\Throwable $e) {

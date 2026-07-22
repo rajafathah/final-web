@@ -172,9 +172,11 @@
                 <li class="sidebar-item" role="presentation">
                     <a id="nav-compare-tab" data-bs-toggle="tab" data-bs-target="#tab-compare" type="button" role="tab"><i class="bi bi-arrow-left-right"></i>Comparison Engine</a>
                 </li>
+                @if(Auth::user()->role === 'admin')
                 <li class="sidebar-item">
                     <a href="{{ route('admin.dashboard') }}"><i class="bi bi-lock-fill"></i>Admin Console</a>
                 </li>
+                @endif
                 
                 <!-- Watchlist Header -->
                 <li class="p-3 pb-1 text-uppercase tracking-wider text-muted small fw-bold" style="font-size: 0.75rem;">
@@ -184,6 +186,23 @@
                     <p class="text-muted small px-3">No watchlist countries.</p>
                 </div>
             </ul>
+            
+            <!-- Logged In User Info & Logout Button -->
+            <div class="p-3 border-top border-secondary text-start">
+                <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-person-circle fs-5 me-2 text-info"></i>
+                    <div class="text-truncate" style="max-width: 130px;">
+                        <span class="fw-semibold d-block text-white small text-truncate">{{ Auth::user()->name }}</span>
+                        <span class="badge bg-secondary" style="font-size: 0.65rem;">{{ strtoupper(Auth::user()->role) }}</span>
+                    </div>
+                </div>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-sm btn-outline-danger w-100 text-start border-0 py-1 px-0 ps-1" style="box-shadow: none;">
+                        <i class="bi bi-box-arrow-left me-1"></i>Logout
+                    </button>
+                </form>
+            </div>
             
             <div class="p-3 border-top border-secondary text-center small text-muted">
                 v1.0 (Laravel 11 & Leaflet.js)
@@ -658,8 +677,8 @@
 
                     const gdp = country.economic.gdp;
                     const inflation = country.economic.inflation_rate;
-                    document.getElementById('card-gdp').textContent = gdp ? '$' + (gdp / 1e9).toFixed(2) + ' Miliar' : 'N/A';
-                    document.getElementById('card-inflation').textContent = inflation !== null ? `${inflation.toFixed(2)}%` : 'N/A';
+                    document.getElementById('card-gdp').textContent = formatGDP(gdp);
+                    document.getElementById('card-inflation').textContent = (inflation !== null && inflation !== undefined) ? `${parseFloat(inflation).toFixed(2)}%` : 'N/A';
 
                     const weather = country.weather;
                     document.getElementById('card-temp').textContent = weather.temperature !== null ? `${weather.temperature.toFixed(1)}°C` : 'N/A';
@@ -809,13 +828,13 @@
                     document.getElementById('compare-label-a').textContent = riskA.classification;
                     document.getElementById('compare-label-b').textContent = riskB.classification;
 
-                    const gdpA = countryA.economic.gdp ? '$' + (countryA.economic.gdp / 1e9).toFixed(2) + ' Miliar' : 'N/A';
-                    const gdpB = countryB.economic.gdp ? '$' + (countryB.economic.gdp / 1e9).toFixed(2) + ' Miliar' : 'N/A';
+                    const gdpA = formatGDP(countryA.economic.gdp);
+                    const gdpB = formatGDP(countryB.economic.gdp);
                     document.getElementById('compare-gdp-a').textContent = gdpA;
                     document.getElementById('compare-gdp-b').textContent = gdpB;
 
-                    document.getElementById('compare-inflation-a').textContent = countryA.economic.inflation_rate ? countryA.economic.inflation_rate.toFixed(2) + '%' : 'N/A';
-                    document.getElementById('compare-inflation-b').textContent = countryB.economic.inflation_rate ? countryB.economic.inflation_rate.toFixed(2) + '%' : 'N/A';
+                    document.getElementById('compare-inflation-a').textContent = countryA.economic.inflation_rate !== null ? parseFloat(countryA.economic.inflation_rate).toFixed(2) + '%' : 'N/A';
+                    document.getElementById('compare-inflation-b').textContent = countryB.economic.inflation_rate !== null ? parseFloat(countryB.economic.inflation_rate).toFixed(2) + '%' : 'N/A';
 
                     document.getElementById('compare-temp-a').textContent = countryA.weather.temperature ? countryA.weather.temperature.toFixed(1) + '°C' : 'N/A';
                     document.getElementById('compare-temp-b').textContent = countryB.weather.temperature ? countryB.weather.temperature.toFixed(1) + '°C' : 'N/A';
@@ -826,7 +845,15 @@
             });
         });
 
-        // --- 12. Helper Loaders ---
+        // --- 12. Helper Loaders & Formatters ---
+        function formatGDP(val) {
+            if (!val || val <= 0) return 'N/A';
+            if (val >= 1e12) return '$' + (val / 1e12).toFixed(2) + ' Triliun';
+            if (val >= 1e9) return '$' + (val / 1e9).toFixed(2) + ' Miliar';
+            if (val >= 1e6) return '$' + (val / 1e6).toFixed(2) + ' Juta';
+            return '$' + Number(val).toLocaleString();
+        }
+
         function showLoader(id) { document.getElementById(id).classList.remove('d-none'); }
         function hideLoader(id) { document.getElementById(id).classList.add('d-none'); }
 

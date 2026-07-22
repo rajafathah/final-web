@@ -30,6 +30,16 @@
         .card-stats:hover {
             transform: translateY(-2px);
         }
+        /* Pagination Styling Fix */
+        .pagination svg {
+            width: 1em;
+            height: 1em;
+            vertical-align: middle;
+        }
+        nav[aria-label="Pagination Navigation"] svg {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
     </style>
 </head>
 <body>
@@ -44,9 +54,18 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="adminNav">
-                <ul class="navbar-collapse navbar-nav ms-auto">
-                    <li class="nav-item">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item me-3 text-light opacity-75 small">
+                        <i class="bi bi-person-circle me-1"></i>Logged in as: <strong>{{ Auth::user()->name }}</strong>
+                    </li>
+                    <li class="nav-item me-3">
                         <a class="nav-link" href="{{ route('dashboard') }}"><i class="bi bi-arrow-left me-1"></i>Back to Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-outline-danger px-3" style="box-shadow: none;"><i class="bi bi-box-arrow-left me-1"></i>Logout</button>
+                        </form>
                     </li>
                 </ul>
             </div>
@@ -210,8 +229,8 @@
                             </tbody>
                         </table>
                     </div>
-                    <div class="mt-3">
-                        {{ $ports->appends(request()->except('ports_page'))->links() }}
+                    <div class="mt-3 d-flex justify-content-center">
+                        {{ $ports->appends(request()->except('ports_page'))->links('pagination::bootstrap-5') }}
                     </div>
                 </div>
 
@@ -314,8 +333,8 @@
                             </tbody>
                         </table>
                     </div>
-                    <div class="mt-3">
-                        {{ $articles->appends(request()->except('articles_page'))->links() }}
+                    <div class="mt-3 d-flex justify-content-center">
+                        {{ $articles->appends(request()->except('articles_page'))->links('pagination::bootstrap-5') }}
                     </div>
                 </div>
             </div>

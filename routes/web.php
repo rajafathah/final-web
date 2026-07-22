@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,22 +15,35 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Dashboard Utama Frontend
-Route::get('/', function () {
-    return view('dashboard');
-})->name('dashboard');
-
-// Dashboard Admin CRUD & Statistik
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+// Authentication Routes
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
     
-    // CRUD Pelabuhan (Ports)
-    Route::post('/ports', [AdminDashboardController::class, 'storePort'])->name('ports.store');
-    Route::put('/ports/{id}', [AdminDashboardController::class, 'updatePort'])->name('ports.update');
-    Route::delete('/ports/{id}', [AdminDashboardController::class, 'deletePort'])->name('ports.destroy');
+    Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
+});
 
-    // CRUD Artikel (Articles)
-    Route::post('/articles', [AdminDashboardController::class, 'storeArticle'])->name('articles.store');
-    Route::put('/articles/{id}', [AdminDashboardController::class, 'updateArticle'])->name('articles.update');
-    Route::delete('/articles/{id}', [AdminDashboardController::class, 'deleteArticle'])->name('articles.destroy');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Dashboard Utama Frontend
+    Route::get('/', function () {
+        return view('dashboard');
+    })->name('dashboard');
+
+    // Dashboard Admin CRUD & Statistik
+    Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+        
+        // CRUD Pelabuhan (Ports)
+        Route::post('/ports', [AdminDashboardController::class, 'storePort'])->name('ports.store');
+        Route::put('/ports/{id}', [AdminDashboardController::class, 'updatePort'])->name('ports.update');
+        Route::delete('/ports/{id}', [AdminDashboardController::class, 'deletePort'])->name('ports.destroy');
+
+        // CRUD Artikel (Articles)
+        Route::post('/articles', [AdminDashboardController::class, 'storeArticle'])->name('articles.store');
+        Route::put('/articles/{id}', [AdminDashboardController::class, 'updateArticle'])->name('articles.update');
+        Route::delete('/articles/{id}', [AdminDashboardController::class, 'deleteArticle'])->name('articles.destroy');
+    });
 });

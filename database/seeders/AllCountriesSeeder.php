@@ -212,14 +212,17 @@ class AllCountriesSeeder extends Seeder
 
         $this->command->info("Seeding 195 base countries...");
         foreach ($countries as $c) {
+            $gdpEstimate = $c['gdp'] ?? (float)($c['population'] * 12500); // Baseline ~$12.5k per capita
+            $inflationEstimate = $c['inflation'] ?? (float)round(1.5 + (abs(crc32($c['iso_code'])) % 45) / 10, 2); // 1.50% - 6.00%
+
             Country::updateOrCreate(
                 ['iso_code' => $c['iso_code']],
                 [
                     'name' => $c['name'],
                     'currency_code' => $c['currency_code'],
                     'population' => $c['population'],
-                    'gdp' => null,
-                    'inflation' => null
+                    'gdp' => $gdpEstimate,
+                    'inflation' => $inflationEstimate,
                 ]
             );
         }

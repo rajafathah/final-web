@@ -18,8 +18,10 @@ class WatchlistApiController extends ApiController
     public function index(): JsonResponse
     {
         try {
-            // Simulasi user autentikasi (fallback ke user pertama jika belum login/sesssion kosong)
-            $userId = auth()->id() ?: (User::first()->id ?? 1);
+            $userId = auth()->id();
+            if (!$userId) {
+                return $this->sendError('Unauthorized.', [], 401);
+            }
 
             $watchlist = Watchlist::where('user_id', $userId)
                 ->with('country')
@@ -51,8 +53,10 @@ class WatchlistApiController extends ApiController
                 return $this->sendError('Country not found.', [], 404);
             }
 
-            // Simulasi user autentikasi
-            $userId = auth()->id() ?: (User::first()->id ?? 1);
+            $userId = auth()->id();
+            if (!$userId) {
+                return $this->sendError('Unauthorized.', [], 401);
+            }
 
             // Simpan atau ambil jika sudah ada (firstOrCreate)
             $watchlist = Watchlist::firstOrCreate([

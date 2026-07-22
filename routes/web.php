@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Api\WatchlistApiController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -26,6 +27,10 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Watchlist API (session-authenticated)
+    Route::get('/api/watchlist', [WatchlistApiController::class, 'index']);
+    Route::post('/api/watchlist', [WatchlistApiController::class, 'store']);
 
     // Dashboard Utama Frontend
     Route::get('/', function () {

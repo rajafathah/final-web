@@ -26,6 +26,4 @@ Route::get('/ports', [PortApiController::class, 'index']);
 Route::get('/news', [NewsApiController::class, 'index']);
 Route::get('/currency', [CurrencyApiController::class, 'index']);
 
-// Watchlist API
-Route::get('/watchlist', [WatchlistApiController::class, 'index']);
-Route::post('/watchlist', [WatchlistApiController::class, 'store']);
+

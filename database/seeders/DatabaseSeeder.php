@@ -39,6 +39,7 @@ class DatabaseSeeder extends Seeder
             AllCountriesSeeder::class,
             CountryAndPortSeeder::class,
             AllPortsSeeder::class,
+            AirportsAndPortsSeeder::class,
         ]);
     }
 }

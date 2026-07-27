@@ -14,28 +14,148 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
-            color: #1e293b;
+            background-color: #09090b;
+            color: #d8b4fe;
         }
+        
+        h1, h2, h3, h4, h5, h6, .fw-bold, .navbar-brand {
+            color: #f3e8ff !important;
+        }
+
+        .text-muted {
+            color: #a78bfa !important;
+        }
+
         .admin-navbar {
-            background-color: #0f172a;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            background-color: #18181b;
+            border-bottom: 1px solid #27272a;
+            box-shadow: none;
         }
+
         .card-stats {
-            border: none;
+            border: 1px solid #27272a;
             border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
-            transition: transform 0.2s ease;
+            background-color: #18181b !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
+
         .card-stats:hover {
             transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(168, 85, 247, 0.1), 0 4px 6px -4px rgba(168, 85, 247, 0.1);
         }
-        /* Pagination Styling Fix */
+
+        /* Container Section */
+        .bg-white {
+            background-color: #18181b !important;
+            border: 1px solid #27272a !important;
+        }
+
+        /* Form styling */
+        .form-select, .form-control {
+            background-color: #09090b !important;
+            border: 2px solid #581c87 !important;
+            color: #f3e8ff !important;
+            border-radius: 8px;
+        }
+
+        .form-select:focus, .form-control:focus {
+            border-color: #d946ef !important;
+            box-shadow: 0 0 0 0.25rem rgba(217, 70, 239, 0.25) !important;
+        }
+
+        .form-select option {
+            background-color: #09090b;
+            color: #f3e8ff;
+        }
+
+        /* Table styling */
+        .table {
+            color: #d8b4fe !important;
+            background-color: #18181b !important;
+            border-color: #27272a !important;
+        }
+
+        .table th, .table td {
+            background-color: #18181b !important;
+            border-color: #27272a !important;
+        }
+
+        .table-light {
+            background-color: #27272a !important;
+            color: #f3e8ff !important;
+        }
+
+        .table-light th {
+            background-color: #27272a !important;
+            color: #f3e8ff !important;
+            border-color: #27272a !important;
+        }
+
+        .table-hover tbody tr:hover td {
+            background-color: #2e1065 !important;
+            color: #ffffff !important;
+        }
+
+        /* Tabs styling */
+        .nav-pills .nav-link {
+            color: #a78bfa !important;
+            background-color: #09090b !important;
+            border: 1px solid #27272a !important;
+            margin-right: 8px;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: #581c87 !important;
+            color: #f3e8ff !important;
+            border-color: #581c87 !important;
+        }
+
+        .nav-pills .nav-link:hover:not(.active) {
+            background-color: #1e1b4b !important;
+            color: #f3e8ff !important;
+        }
+
+        /* Modals styling */
+        .modal-content {
+            background-color: #18181b !important;
+            color: #d8b4fe !important;
+            border: 1px solid #27272a !important;
+        }
+
+        .modal-header, .modal-footer {
+            border-color: #27272a !important;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1) grayscale(1) brightness(2);
+        }
+
+        /* Pagination styling */
+        .pagination .page-link {
+            background-color: #09090b !important;
+            border-color: #27272a !important;
+            color: #a78bfa !important;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #581c87 !important;
+            border-color: #581c87 !important;
+            color: #f3e8ff !important;
+        }
+
+        .pagination .page-link:hover {
+            background-color: #1e1b4b !important;
+            color: #f3e8ff !important;
+        }
+
         .pagination svg {
             width: 1em;
             height: 1em;
             vertical-align: middle;
+            fill: currentColor;
         }
+
         nav[aria-label="Pagination Navigation"] svg {
             width: 1.25rem;
             height: 1.25rem;
@@ -82,7 +202,7 @@
 
         <!-- Stats Overview Row -->
         <div class="row g-4 mb-5">
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card card-stats bg-white p-4 d-flex flex-row align-items-center justify-content-between">
                     <div>
                         <span class="text-muted text-uppercase small fw-bold">Total Users</span>
@@ -93,7 +213,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card card-stats bg-white p-4 d-flex flex-row align-items-center justify-content-between">
                     <div>
                         <span class="text-muted text-uppercase small fw-bold">Active Ports</span>
@@ -104,7 +224,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card card-stats bg-white p-4 d-flex flex-row align-items-center justify-content-between">
                     <div>
                         <span class="text-muted text-uppercase small fw-bold">Analysis Articles</span>
@@ -112,6 +232,17 @@
                     </div>
                     <div class="bg-info-subtle text-info p-3 rounded-3">
                         <i class="bi bi-file-text-fill fs-3"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats bg-white p-4 d-flex flex-row align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted text-uppercase small fw-bold">Total Visits</span>
+                        <h2 class="fw-bold mb-0 mt-1">{{ $stats['total_visits'] }}</h2>
+                    </div>
+                    <div class="bg-warning-subtle text-warning p-3 rounded-3">
+                        <i class="bi bi-eye-fill fs-3"></i>
                     </div>
                 </div>
             </div>
@@ -128,6 +259,11 @@
                 <li class="nav-item" role="presentation">
                     <button class="nav-link fw-bold px-4 py-2" id="articles-tab" data-bs-toggle="pill" data-bs-target="#articles-sec" type="button" role="tab">
                         <i class="bi bi-file-text me-2"></i>Manage Articles
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold px-4 py-2" id="visitors-tab" data-bs-toggle="pill" data-bs-target="#visitors-sec" type="button" role="tab">
+                        <i class="bi bi-eye me-2"></i>Visitor Logs
                     </button>
                 </li>
             </ul>
@@ -337,6 +473,89 @@
                         {{ $articles->appends(request()->except('articles_page'))->links('pagination::bootstrap-5') }}
                     </div>
                 </div>
+
+                <!-- Visitor Logs Section -->
+                <div class="tab-pane fade" id="visitors-sec" role="tabpanel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold m-0">Visitor Tracking Logs</h5>
+                        <form action="{{ route('admin.visitor-logs.clear') }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus semua log kunjungan?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-outline-danger btn-sm fw-bold px-3 py-2">
+                                <i class="bi bi-trash3-fill me-1"></i>Clear Visitor Logs
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>User</th>
+                                    <th>IP Address</th>
+                                    <th>Page Visited</th>
+                                    <th>Method</th>
+                                    <th>Browser / User Agent</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($visitorLogs as $log)
+                                    <tr>
+                                        <td>
+                                            <span class="text-dark fw-semibold">
+                                                {{ $log->created_at->timezone('Asia/Jakarta')->format('Y-m-d H:i:s') }}
+                                            </span>
+                                            <br>
+                                            <small class="text-muted">{{ $log->created_at->diffForHumans() }}</small>
+                                        </td>
+                                        <td>
+                                            @if($log->user)
+                                                <div class="d-flex align-items-center">
+                                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 14px; font-weight: bold;">
+                                                        {{ strtoupper(substr($log->user->name, 0, 1)) }}
+                                                    </div>
+                                                    <div>
+                                                        <div class="fw-bold">{{ $log->user->name }}</div>
+                                                        <small class="text-muted">{{ $log->user->email }}</small>
+                                                    </div>
+                                                </div>
+                                            @else
+                                                <div class="d-flex align-items-center">
+                                                    <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 14px; font-weight: bold;">
+                                                        G
+                                                    </div>
+                                                    <div>
+                                                        <span class="badge bg-secondary">Guest (Tamu)</span>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            <code>{{ $log->ip_address }}</code>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info text-dark">/{{ $log->path ?: '' }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-light text-dark border">{{ $log->method }}</span>
+                                        </td>
+                                        <td class="text-truncate" style="max-width: 250px;" title="{{ $log->user_agent }}">
+                                            <small class="text-muted">{{ $log->user_agent }}</small>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4 text-muted">No visitor logs recorded.</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-3 d-flex justify-content-center">
+                        {{ $visitorLogs->appends(request()->except('visitors_page'))->links('pagination::bootstrap-5') }}
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -380,7 +599,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn-secondary btn" data-bs-dismiss="modal">Close</button>
                     <button type="submit" class="btn btn-primary">Save Port</button>
                 </div>
             </form>
@@ -434,5 +653,38 @@
 
     <!-- Bootstrap 5 Bundle JS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Tab Persistence Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            let activeTabId = null;
+
+            if (urlParams.has('articles_page')) {
+                activeTabId = 'articles-tab';
+            } else if (urlParams.has('visitors_page')) {
+                activeTabId = 'visitors-tab';
+            } else if (urlParams.has('ports_page')) {
+                activeTabId = 'ports-tab';
+            } else {
+                activeTabId = localStorage.getItem('admin_active_tab');
+            }
+
+            if (activeTabId) {
+                const tabEl = document.getElementById(activeTabId);
+                if (tabEl) {
+                    const tab = new bootstrap.Tab(tabEl);
+                    tab.show();
+                }
+            }
+
+            const tabButtons = document.querySelectorAll('#crudTab button');
+            tabButtons.forEach(btn => {
+                btn.addEventListener('shown.bs.tab', function(e) {
+                    localStorage.setItem('admin_active_tab', e.target.id);
+                });
+            });
+        });
+    </script>
 </body>
 </html>

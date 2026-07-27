@@ -68,4 +68,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Article::class);
     }
+
+    /**
+     * Get the visitor logs for the user.
+     */
+    public function visitorLogs()
+    {
+        return $this->hasMany(VisitorLog::class);
+    }
 }

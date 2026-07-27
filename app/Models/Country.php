@@ -33,6 +33,14 @@ class Country extends Model
     }
 
     /**
+     * Get the airports in the country.
+     */
+    public function airports()
+    {
+        return $this->hasMany(Airport::class);
+    }
+
+    /**
      * Get the risk scores calculated for the country.
      */
     public function riskScores()

@@ -51,5 +51,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/articles', [AdminDashboardController::class, 'storeArticle'])->name('articles.store');
         Route::put('/articles/{id}', [AdminDashboardController::class, 'updateArticle'])->name('articles.update');
         Route::delete('/articles/{id}', [AdminDashboardController::class, 'deleteArticle'])->name('articles.destroy');
+
+        // Clear Visitor Logs
+        Route::delete('/visitor-logs/clear', [AdminDashboardController::class, 'clearVisitorLogs'])->name('visitor-logs.clear');
     });
 });

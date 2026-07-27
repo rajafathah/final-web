@@ -22,18 +22,27 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
+            background-color: #09090b;
+            color: #d8b4fe; /* Purple text */
             min-height: 100vh;
             overflow-x: hidden;
         }
 
+        h1, h2, h3, h4, h5, h6, .fw-bold, .navbar-brand {
+            color: #f3e8ff !important; /* Light purple/white headings */
+        }
+
+        .text-muted {
+            color: #a78bfa !important; /* Muted text in purple-400 */
+        }
+
         /* Sidebar Modern Styling */
         .sidebar {
-            background-color: #0f172a;
-            color: #f8fafc;
+            background-color: #09090b;
+            color: #f3e8ff;
             min-height: 100vh;
-            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
+            border-right: 1px solid #27272a;
+            box-shadow: none;
             transition: all 0.3s ease;
         }
 
@@ -41,9 +50,9 @@
             font-size: 1.15rem;
             font-weight: 800;
             letter-spacing: 0.5px;
-            color: #38bdf8;
+            color: #d946ef; /* Fuchsia logo */
             padding: 1.5rem 1.25rem;
-            border-bottom: 1px solid #1e293b;
+            border-bottom: 1px solid #27272a;
         }
 
         .sidebar-menu {
@@ -56,7 +65,7 @@
             display: flex;
             align-items: center;
             padding: 0.75rem 1.5rem;
-            color: #94a3b8;
+            color: #a78bfa;
             text-decoration: none;
             font-weight: 500;
             font-size: 0.95rem;
@@ -65,15 +74,15 @@
         }
 
         .sidebar-item a:hover {
-            color: #f8fafc;
-            background-color: #1e293b;
-            border-left-color: #38bdf8;
+            color: #f3e8ff;
+            background-color: #1e1b4b; /* Indigo-950 */
+            border-left-color: #d946ef;
         }
 
         .sidebar-item a.active {
-            color: #f8fafc;
-            background-color: #1e293b;
-            border-left-color: #0ea5e9;
+            color: #f3e8ff;
+            background-color: #1e1b4b;
+            border-left-color: #d946ef;
             font-weight: 600;
         }
 
@@ -90,23 +99,23 @@
 
         /* Card Custom Premium Styling */
         .premium-card {
-            border: none;
+            border: 1px solid #27272a;
             border-radius: 14px;
-            background-color: #ffffff;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+            background-color: #18181b;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
             position: relative;
             overflow: hidden;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .premium-card:hover {
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 10px 15px -3px rgba(168, 85, 247, 0.15), 0 4px 6px -4px rgba(168, 85, 247, 0.15);
         }
 
         .card-header-gradient {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            color: #ffffff;
-            border: none;
+            background: linear-gradient(135deg, #581c87 0%, #18181b 100%);
+            color: #f3e8ff;
+            border-bottom: 1px solid #27272a;
             border-radius: 14px 14px 0 0 !important;
             font-weight: 700;
             padding: 1.15rem 1.5rem;
@@ -119,7 +128,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(255, 255, 255, 0.85);
+            background-color: rgba(9, 9, 11, 0.85);
             z-index: 100;
             display: flex;
             align-items: center;
@@ -131,8 +140,8 @@
         /* Map Styling */
         #map {
             border-radius: 12px;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
-            border: 1px solid #e2e8f0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+            border: 1px solid #27272a;
         }
 
         .flag-img {
@@ -140,6 +149,61 @@
             height: auto;
             border-radius: 4px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Form styling */
+        .form-select, .form-control {
+            background-color: #09090b !important;
+            border: 2px solid #581c87 !important;
+            color: #f3e8ff !important;
+            border-radius: 8px;
+        }
+
+        .form-select:focus, .form-control:focus {
+            border-color: #d946ef !important;
+            box-shadow: 0 0 0 0.25rem rgba(217, 70, 239, 0.25) !important;
+        }
+
+        .form-select option {
+            background-color: #09090b;
+            color: #f3e8ff;
+        }
+
+        /* Table styling */
+        .table {
+            color: #d8b4fe !important;
+            background-color: #18181b !important;
+            border-color: #27272a !important;
+        }
+
+        .table th, .table td {
+            background-color: #18181b !important;
+            border-color: #27272a !important;
+        }
+
+        .table-light {
+            background-color: #27272a !important;
+            color: #f3e8ff !important;
+        }
+
+        .table-light th {
+            background-color: #27272a !important;
+            color: #f3e8ff !important;
+            border-color: #27272a !important;
+        }
+
+        .table-hover tbody tr:hover td {
+            background-color: #2e1065 !important;
+            color: #ffffff !important;
+        }
+
+        /* Globals/Utilities overrides */
+        .bg-white {
+            background-color: #18181b !important;
+        }
+
+        .border-bottom {
+            border-bottom: 1px solid #27272a !important;
         }
 
         /* Responsive adjustments */
@@ -318,8 +382,11 @@
                         <div class="col-12">
                             <div class="card premium-card h-100">
                                 <div class="card-header card-header-gradient d-flex justify-content-between align-items-center">
-                                    <span><i class="bi bi-map-fill me-2 text-primary"></i>Peta Logistik & Titik Risiko Pelabuhan</span>
-                                    <span class="badge bg-primary px-3 py-2" id="port-count-badge">0 Pelabuhan Dimuat</span>
+                                    <span><i class="bi bi-map-fill me-2 text-primary"></i>Peta Logistik & Titik Risiko Transportasi</span>
+                                    <div>
+                                        <span class="badge bg-primary px-3 py-2 me-2" id="port-count-badge">0 Pelabuhan Dimuat</span>
+                                        <span class="badge bg-warning text-dark px-3 py-2" id="airport-count-badge">0 Bandara Dimuat</span>
+                                    </div>
                                 </div>
                                 <div class="card-body p-0 position-relative">
                                     <div class="spinner-overlay d-none" id="spinner-map">
@@ -382,7 +449,7 @@
                                 </select>
                             </div>
                             <div class="col-md-2 text-center mt-4">
-                                <span class="badge bg-secondary-subtle text-secondary fs-6 py-2 px-3 fw-bold">VS</span>
+                                <span class="badge fs-6 py-2 px-3 fw-bold" style="background-color: #2e1065 !important; color: #d8b4fe !important; border: 1px solid #581c87;">COMPARE</span>
                             </div>
                             <div class="col-md-5">
                                 <label class="form-label small fw-bold">Negara B</label>
@@ -471,16 +538,19 @@
 
         // --- 1. Inisialisasi Peta Leaflet ---
         const map = L.map('map').setView([10.0, 115.0], 4);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
             subdomains: 'abcd',
             maxZoom: 20
         }).addTo(map);
 
         const portsGroup = L.layerGroup().addTo(map);
+        const airportsGroup = L.layerGroup().addTo(map);
         let countryRiskMarker = null;
 
         // --- 2. Inisialisasi Chart.js ---
+        Chart.defaults.color = '#c084fc'; // Purple text
+        Chart.defaults.borderColor = '#27272a'; // Dark borders
         // Line Chart: GDP & Inflation
         const ctxMacro = document.getElementById('chart-macro').getContext('2d');
         const chartMacro = new Chart(ctxMacro, {
@@ -638,15 +708,27 @@
             bootstrap.Tab.getInstance(triggerEl).show();
         }
 
-        // --- 6. Ambil Semua Daftar Pelabuhan ---
+        // --- 6. Ambil Semua Daftar Pelabuhan & Bandara ---
         showLoader('spinner-map');
+        
+        let portsLoaded = false;
+        let airportsLoaded = false;
+
+        function checkLoaders() {
+            if (portsLoaded && airportsLoaded) {
+                hideLoader('spinner-map');
+            }
+        }
+
+        // Load Ports
         fetch('/api/ports')
             .then(res => res.json())
             .then(data => {
-                hideLoader('spinner-map');
+                portsLoaded = true;
+                checkLoaders();
                 if (data.success) {
                     const ports = data.data.data || data.data;
-                    document.getElementById('port-count-badge').textContent = `${ports.length} Pelabuhan Dimuat`;
+                    document.getElementById('port-count-badge').textContent = `${ports.length} Pelabuhan`;
                     ports.forEach(port => {
                         const lat = parseFloat(port.latitude);
                         const lng = parseFloat(port.longitude);
@@ -654,7 +736,8 @@
                             radius: 6, fillColor: '#0ea5e9', color: '#ffffff', weight: 1.5, opacity: 1, fillOpacity: 0.8
                         });
                         marker.bindPopup(`
-                            <div style="font-family: 'Inter', sans-serif;">
+                            <div style="font-family: 'Inter', sans-serif; min-width: 200px;">
+                                <span class="badge bg-primary mb-2 text-white"><i class="bi bi-anchor me-1"></i>Pelabuhan Laut</span>
                                 <h6 class="fw-bold mb-1" style="color: #0f172a;">${port.name}</h6>
                                 <p class="mb-0 text-muted small"><strong>Negara:</strong> ${port.country ? port.country.name : 'Unknown'}</p>
                                 <p class="mb-0 text-muted small"><strong>WPI ID:</strong> ${port.world_port_index_id}</p>
@@ -663,6 +746,42 @@
                         portsGroup.addLayer(marker);
                     });
                 }
+            })
+            .catch(() => {
+                portsLoaded = true;
+                checkLoaders();
+            });
+
+        // Load Airports
+        fetch('/api/airports')
+            .then(res => res.json())
+            .then(data => {
+                airportsLoaded = true;
+                checkLoaders();
+                if (data.success) {
+                    const airports = data.data.data || data.data;
+                    document.getElementById('airport-count-badge').textContent = `${airports.length} Bandara`;
+                    airports.forEach(airport => {
+                        const lat = parseFloat(airport.latitude);
+                        const lng = parseFloat(airport.longitude);
+                        const marker = L.circleMarker([lat, lng], {
+                            radius: 6, fillColor: '#eab308', color: '#ffffff', weight: 1.5, opacity: 1, fillOpacity: 0.8
+                        });
+                        marker.bindPopup(`
+                            <div style="font-family: 'Inter', sans-serif; min-width: 200px;">
+                                <span class="badge bg-warning mb-2 text-dark"><i class="bi bi-airplane-fill me-1"></i>Bandara Udara</span>
+                                <h6 class="fw-bold mb-1" style="color: #0f172a;">${airport.name}</h6>
+                                <p class="mb-0 text-muted small"><strong>Negara:</strong> ${airport.country ? airport.country.name : 'Unknown'}</p>
+                                <p class="mb-0 text-muted small"><strong>Kode IATA/ICAO:</strong> ${airport.iata_code || '-'}/${airport.icao_code || '-'}</p>
+                            </div>
+                        `);
+                        airportsGroup.addLayer(marker);
+                    });
+                }
+            })
+            .catch(() => {
+                airportsLoaded = true;
+                checkLoaders();
             });
 
         // --- 7. Event Handler Dropdown Negara Utama ---
